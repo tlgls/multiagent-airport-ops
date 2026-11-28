@@ -1,0 +1,27 @@
+{
+  "_comment": "Mock reservations. Each itinerary lists the legs the passenger currently holds.",
+  "QX7P2M": {
+    "name": "Jordan Lee",
+    "email": "jordan.lee@example.com",
+    "party_size": 1,
+    "final_destination": "BOS",
+    "itinerary": ["XYZ100", "XYZ250"],
+    "_scenario": "Delayed 3h, misses the ORD->BOS connection -> rebook"
+  },
+  "R5HN8D": {
+    "name": "Sam Ortiz",
+    "email": "sam.ortiz@example.com",
+    "party_size": 1,
+    "final_destination": "BOS",
+    "itinerary": ["XYZ140", "XYZ230"],
+    "_scenario": "Delayed 40 min, connection still makes MCT -> retain"
+  },
+  "K4ZT9L": {
+    "name": "Avery Chen",
+    "email": "avery.chen@example.com",
+    "party_size": 1,
+    "final_destination": "ORD",
+    "itinerary": ["XYZ400"],
+    "_scenario": "Flight on time -> no status update"
+  }
+}
