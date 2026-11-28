@@ -1,0 +1,61 @@
+{
+  "DFW": {
+    "name": "Dallas/Fort Worth International",
+    "tz": "America/Chicago",
+    "mct_minutes": 45,
+    "hotels": [
+      {
+        "name": "DFW Airport Grand Hotel (mock)",
+        "distance": "on airport",
+        "shuttle": true
+      }
+    ]
+  },
+  "ORD": {
+    "name": "Chicago O'Hare International",
+    "tz": "America/Chicago",
+    "mct_minutes": 60,
+    "hotels": [
+      {
+        "name": "O'Hare Gateway Inn (mock)",
+        "distance": "0.8 mi",
+        "shuttle": true
+      },
+      {
+        "name": "Rosemont Suites (mock)",
+        "distance": "2.1 mi",
+        "shuttle": true
+      }
+    ]
+  },
+  "BOS": {
+    "name": "Boston Logan International",
+    "tz": "America/New_York",
+    "mct_minutes": 50,
+    "hotels": [
+      {
+        "name": "Logan Harborview Hotel (mock)",
+        "distance": "on airport",
+        "shuttle": true
+      }
+    ]
+  },
+  "YUL": {
+    "name": "Montreal-Trudeau International",
+    "tz": "America/Toronto",
+    "mct_minutes": 45,
+    "hotels": []
+  },
+  "DTW": {
+    "name": "Detroit Metropolitan Wayne County",
+    "tz": "America/Detroit",
+    "mct_minutes": 45,
+    "hotels": [
+      {
+        "name": "DTW Westin Terminal Hotel (mock)",
+        "distance": "in terminal",
+        "shuttle": false
+      }
+    ]
+  }
+}

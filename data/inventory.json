@@ -1,0 +1,16 @@
+{
+  "_comment": "Mock bookable inventory for the Rebooking agent. seats_available is the live seat count; the inventory tool decrements it on booking. Times are local with UTC offset.",
+  "flights": [
+    {"ident": "XYZ876", "airline": "XYZ", "date": "2026-11-30", "origin": "ORD", "destination": "YUL", "departure": "2026-11-30T20:05:00-06:00", "arrival": "2026-11-30T23:10:00-05:00", "seats_available": 6},
+    {"ident": "XYZ870", "airline": "XYZ", "date": "2026-11-30", "origin": "ORD", "destination": "YUL", "departure": "2026-11-30T20:10:00-06:00", "arrival": "2026-11-30T23:15:00-05:00", "seats_available": 4},
+    {"ident": "XYZ874", "airline": "XYZ", "date": "2026-11-30", "origin": "ORD", "destination": "YUL", "departure": "2026-11-30T20:45:00-06:00", "arrival": "2026-11-30T23:50:00-05:00", "seats_available": 0},
+    {"ident": "XYZ878", "airline": "XYZ", "date": "2026-11-30", "origin": "ORD", "destination": "YUL", "departure": "2026-11-30T21:30:00-06:00", "arrival": "2026-12-01T00:35:00-05:00", "seats_available": 1},
+    {"ident": "XYZ302", "airline": "XYZ", "date": "2026-11-30", "origin": "ORD", "destination": "DTW", "departure": "2026-11-30T20:35:00-06:00", "arrival": "2026-11-30T22:55:00-05:00", "seats_available": 8},
+    {"ident": "PRT921", "airline": "PRT", "date": "2026-11-30", "origin": "DTW", "destination": "YUL", "departure": "2026-11-30T23:50:00-05:00", "arrival": "2026-12-01T01:20:00-05:00", "seats_available": 3},
+    {"ident": "XYZ882", "airline": "XYZ", "date": "2026-12-01", "origin": "ORD", "destination": "YUL", "departure": "2026-12-01T07:00:00-06:00", "arrival": "2026-12-01T10:05:00-05:00", "seats_available": 12},
+    {"ident": "XYZ990", "airline": "XYZ", "date": "2026-11-30", "origin": "DFW", "destination": "YUL", "departure": "2026-11-30T18:30:00-06:00", "arrival": "2026-11-30T23:20:00-05:00", "seats_available": 5},
+    {"ident": "XYZ127", "airline": "XYZ", "date": "2026-11-30", "origin": "DFW", "destination": "ORD", "departure": "2026-11-30T16:30:00-06:00", "arrival": "2026-11-30T18:50:00-06:00", "seats_available": 7},
+    {"ident": "XYZ231", "airline": "XYZ", "date": "2026-11-12", "origin": "ORD", "destination": "BOS", "departure": "2026-11-12T21:30:00-06:00", "arrival": "2026-11-13T00:40:00-05:00", "seats_available": 2},
+    {"ident": "XYZ233", "airline": "XYZ", "date": "2026-11-13", "origin": "ORD", "destination": "BOS", "departure": "2026-11-13T07:15:00-06:00", "arrival": "2026-11-13T10:25:00-05:00", "seats_available": 20}
+  ]
+}
