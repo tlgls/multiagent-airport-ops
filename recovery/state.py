@@ -23,6 +23,9 @@ class RecoveryState(TypedDict, total=False):
     # passenger connections
     connection_check: dict          # slack vs MCT -> "retain" | "rebook"
 
+    # policy agent (policy RAG, runs in parallel with Rebooking)
+    policy: dict                    # facts, retrieved clauses and whether each applies
+
     # rebooking + approval (human in the loop)
     search: dict                    # what we searched: legs kept, origin, destination, earliest departure
     rebooking_options: list[dict]   # ranked options shown to the passenger

@@ -1,0 +1,218 @@
+{
+ "_comment": "Passenger-phrased policy questions labelled with the clause(s) that answer them. First id = best answer.",
+ "questions": [
+  {
+   "id": "q01",
+   "question": "Will you pay for my hotel tonight?",
+   "relevant": [
+    "XYZ-CARE-2"
+   ]
+  },
+  {
+   "id": "q02",
+   "question": "Do I get a hotel if the overnight delay is because of a snowstorm?",
+   "relevant": [
+    "XYZ-CARE-3"
+   ]
+  },
+  {
+   "id": "q03",
+   "question": "Can I get my money back if my flight is cancelled?",
+   "relevant": [
+    "XYZ-RF-1"
+   ]
+  },
+  {
+   "id": "q04",
+   "question": "I don't want any of these flights, can I get a refund for the rest of my trip?",
+   "relevant": [
+    "XYZ-RF-2"
+   ]
+  },
+  {
+   "id": "q05",
+   "question": "How long does it take to get my refund on my credit card?",
+   "relevant": [
+    "XYZ-RF-3"
+   ]
+  },
+  {
+   "id": "q06",
+   "question": "Can I take a travel credit instead of a refund?",
+   "relevant": [
+    "XYZ-RF-4"
+   ]
+  },
+  {
+   "id": "q07",
+   "question": "My flight is only 90 minutes late, can I cancel and get refunded?",
+   "relevant": [
+    "XYZ-RF-5",
+    "XYZ-RF-1"
+   ]
+  },
+  {
+   "id": "q08",
+   "question": "Do I get food vouchers while I wait?",
+   "relevant": [
+    "XYZ-CARE-1"
+   ]
+  },
+  {
+   "id": "q09",
+   "question": "Will you give me something to eat? I've been waiting 4 hours because of a mechanical problem",
+   "relevant": [
+    "XYZ-CARE-1"
+   ]
+  },
+  {
+   "id": "q10",
+   "question": "I paid for dinner and a taxi myself, can I get reimbursed?",
+   "relevant": [
+    "XYZ-CARE-4"
+   ]
+  },
+  {
+   "id": "q11",
+   "question": "Nobody knows why my flight is late, do I get a meal voucher?",
+   "relevant": [
+    "XYZ-CARE-5",
+    "XYZ-CARE-1"
+   ]
+  },
+  {
+   "id": "q12",
+   "question": "Do I get any compensation or miles for this delay?",
+   "relevant": [
+    "XYZ-CMP-1"
+   ]
+  },
+  {
+   "id": "q13",
+   "question": "Will I be compensated for a weather delay?",
+   "relevant": [
+    "XYZ-CMP-2"
+   ]
+  },
+  {
+   "id": "q14",
+   "question": "My flight is delayed 2 hours because of crew, is there compensation?",
+   "relevant": [
+    "XYZ-CMP-3",
+    "XYZ-CMP-1"
+   ]
+  },
+  {
+   "id": "q15",
+   "question": "Is there a change fee to switch to another flight?",
+   "relevant": [
+    "XYZ-RB-1"
+   ]
+  },
+  {
+   "id": "q16",
+   "question": "Do I have to pay the fare difference for the new flight?",
+   "relevant": [
+    "XYZ-RB-1"
+   ]
+  },
+  {
+   "id": "q17",
+   "question": "Can you put me on another airline if it's faster?",
+   "relevant": [
+    "XYZ-RB-2"
+   ]
+  },
+  {
+   "id": "q18",
+   "question": "I missed my connecting flight because the first one was late, what happens now?",
+   "relevant": [
+    "XYZ-RB-3"
+   ]
+  },
+  {
+   "id": "q19",
+   "question": "Is the seat held for me while I decide?",
+   "relevant": [
+    "XYZ-RB-4"
+   ]
+  },
+  {
+   "id": "q20",
+   "question": "Can I fly standby on an earlier flight today?",
+   "relevant": [
+    "XYZ-RB-5"
+   ]
+  },
+  {
+   "id": "q21",
+   "question": "What happens to my checked luggage if I'm rebooked?",
+   "relevant": [
+    "XYZ-BAG-1"
+   ]
+  },
+  {
+   "id": "q22",
+   "question": "Do I need to pick up my suitcase during the overnight connection?",
+   "relevant": [
+    "XYZ-BAG-1"
+   ]
+  },
+  {
+   "id": "q23",
+   "question": "Is a mechanical problem the airline's fault?",
+   "relevant": [
+    "XYZ-DEF-1"
+   ]
+  },
+  {
+   "id": "q24",
+   "question": "Does air traffic control count as within the airline's control?",
+   "relevant": [
+    "XYZ-DEF-1"
+   ]
+  },
+  {
+   "id": "q25",
+   "question": "What counts as a significant delay?",
+   "relevant": [
+    "XYZ-DEF-2"
+   ]
+  },
+  {
+   "id": "q26",
+   "question": "Why can't you book me on a connection with only 40 minutes?",
+   "relevant": [
+    "XYZ-DEF-3"
+   ]
+  },
+  {
+   "id": "q27",
+   "question": "Can I get a refund on a basic economy ticket if the flight is cancelled?",
+   "relevant": [
+    "XYZ-RF-1"
+   ]
+  },
+  {
+   "id": "q28",
+   "question": "Who pays for the hotel when the crew timed out?",
+   "relevant": [
+    "XYZ-CARE-2"
+   ]
+  },
+  {
+   "id": "q29",
+   "question": "How long is a travel credit valid?",
+   "relevant": [
+    "XYZ-RF-4"
+   ]
+  },
+  {
+   "id": "q30",
+   "question": "How do I claim my 7,500 miles?",
+   "relevant": [
+    "XYZ-CMP-1"
+   ]
+  }
+ ]
+}

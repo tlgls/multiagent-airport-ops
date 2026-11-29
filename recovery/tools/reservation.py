@@ -12,7 +12,7 @@ from typing import Optional
 
 LEG_FIELDS = ("ident", "origin", "destination", "aircraft_type", "status", "raw_status",
               "scheduled_departure", "estimated_departure", "scheduled_arrival", "estimated_arrival",
-              "delay_minutes", "fa_flight_id")
+              "delay_minutes", "delay_reason", "fa_flight_id")
 
 
 def new_pnr() -> str:

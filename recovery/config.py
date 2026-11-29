@@ -35,3 +35,13 @@ OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.1").strip()
 DEFAULT_AIRLINE_CODE = os.getenv("DEFAULT_AIRLINE_CODE", "").strip().upper()
 # Tries per LLM call when the provider is temporarily overloaded or rate-limited (waits 2s, 4s, 8s ...).
 LLM_ATTEMPTS = int(os.getenv("LLM_ATTEMPTS", "4"))
+
+# --- Policy RAG ----------------------------------------------------------------------
+POLICY_DIR = Path(os.getenv("POLICY_DIR", str(DATA_DIR / "policies")))
+# "bm25" = offline keyword retrieval (default, used by tests and evaluation)
+# "hybrid" = BM25 + Gemini embeddings fused with RRF (needs GOOGLE_API_KEY)
+RAG_RETRIEVER = os.getenv("RAG_RETRIEVER", "bm25").strip().lower()
+RAG_EMBED_MODEL = os.getenv("RAG_EMBED_MODEL", "models/gemini-embedding-001").strip()
+RAG_TOP_K = int(os.getenv("RAG_TOP_K", "3"))
+# "dual" = topic-only + topic-with-situation queries (default); "situated" = situation queries only
+RAG_QUERY_MODE = os.getenv("RAG_QUERY_MODE", "dual").strip().lower()
