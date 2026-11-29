@@ -9,6 +9,7 @@ from __future__ import annotations
 from datetime import datetime
 
 from recovery.agents.connections import load_airports
+from recovery.agents.policy import policy_block
 from recovery.itinerary import arr, dep
 from recovery.state import RecoveryState
 
@@ -34,6 +35,8 @@ def compose_retain_message(state: RecoveryState) -> str:
                  f"which leaves {check['slack_minutes']} min. The minimum connection time at {check['hub']} is "
                  f"{check['mct_minutes']} min ({check['mct_source']}), so your original itinerary still works.")
     msg = f"{line1}\n{line2}\nNothing has been changed on your reservation."
+    if block := policy_block(state.get("policy"), overnight=False, declined=False):
+        msg += "\n\n" + block
     if state.get("discrepancies"):
         msg += "\n\nNote: " + " ".join(state["discrepancies"])
     return msg
@@ -50,6 +53,9 @@ def _status_line(status: dict) -> str:
 
 
 def _why_rebooked(check: dict) -> str:
+    if check["reason"] == "below_mct" and check["slack_minutes"] < 0:
+        return (f"Your flight now lands at {check['hub']} {-check['slack_minutes']} min after your connection "
+                f"{check['next_flight']} departs, so that connection no longer works.")
     if check["reason"] == "below_mct":
         return (f"Your connection to {check['next_flight']} would leave only {check['slack_minutes']} min at "
                 f"{check['hub']}; the minimum is {check['mct_minutes']} min, so that connection no longer works.")
@@ -80,6 +86,8 @@ def compose_rebooked_message(state: RecoveryState) -> str:
             if hotels:
                 lines.append("Nearby hotels (suggestions only, NOT booked): " +
                              "; ".join(f"{h['name']} ({h['distance']})" for h in hotels))
+    if block := policy_block(state.get("policy"), overnight=bool(feas.get("overnight")), declined=False):
+        lines += ["", block]
     if state.get("discrepancies"):
         lines += ["", "Note: " + " ".join(state["discrepancies"])]
     return "\n".join(lines)

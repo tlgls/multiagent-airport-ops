@@ -7,3 +7,5 @@ langchain-google-genai
 pydantic>=2
 # optional, for Ollama:
 # langchain-ollama
+# web demo (streamlit run app.py)
+streamlit>=1.50

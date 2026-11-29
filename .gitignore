@@ -1,0 +1,14 @@
+# secrets
+.env
+# local environments and caches
+flightvenv/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+.streamlit/secrets.toml
+# local backup made while editing the notebook
+eval/results/.run_demo_backup.ipynb

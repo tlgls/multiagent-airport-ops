@@ -19,6 +19,7 @@ from typing import Callable, Optional
 
 from langgraph.types import interrupt
 
+from recovery.agents.policy import answer_question, is_policy_question, policy_block
 from recovery.itinerary import arr, dep, earliest_onward, layovers, mct, minutes
 from recovery.state import RecoveryState
 
@@ -207,12 +208,25 @@ def interpret_reply(reply, options: list[dict]) -> dict:
     return {"decision": "unclear"}
 
 
-def make_passenger_approval(interpreter: Optional[Callable] = None):
+def make_passenger_approval(interpreter: Optional[Callable] = None, retriever=None):
     def passenger_approval(state: RecoveryState) -> dict:
         options = state["rebooking_options"]
         # Pauses here. On resume, interrupt() returns what the passenger typed.
         reply = interrupt({"message": options_message(state), "options": options})
-        intent = (interpreter or interpret_reply)(reply, options)
+        if is_policy_question(reply):
+            # "Can I get a refund?" is a question, not a decline: answer it from policy, re-show options.
+            ans = answer_question(str(reply), state.get("policy"), retriever)
+            return {"approval": {"decision": "question", "reply": reply, "citations": ans["citations"]},
+                    "rebook_note": ans["answer"],
+                    "log": [{"agent": "passenger_approval", "event": "policy_question",
+                             "detail": {"reply": reply, "citations": ans["citations"]}}]}
+        previous = state.get("approval") or {}
+        if previous.get("decision") == "confirm" and _AFFIRM.match(str(reply or "")):
+            intent = _confirmed(previous["pending"], options)
+        else:
+            intent = (interpreter or interpret_reply)(reply, options)
+        if intent.get("needs_confirmation"):
+            return _ask_to_confirm(intent, options, reply)
         out = {"approval": {**intent, "reply": reply}, "rebook_note": None,
                "log": [{"agent": "passenger_approval", "event": intent["decision"],
                         "detail": {"reply": reply, **intent}}]}
@@ -222,9 +236,39 @@ def make_passenger_approval(interpreter: Optional[Callable] = None):
             out["preferences"] = sorted(set(state.get("preferences") or []) | set(intent["preferences"]))
             out["rebook_note"] = f"Updated your preferences: {', '.join(out['preferences'])}."
         elif intent["decision"] == "unclear":
-            out["rebook_note"] = "Sorry, I didn't understand that reply."
+            out["rebook_note"] = (f"Sorry, {intent['reason']}." if intent.get("reason")
+                                  else "Sorry, I didn't understand that reply.")
         return out
     return passenger_approval
+
+
+_AFFIRM = re.compile(r"^\s*(yes|yep|yeah|y|correct|confirm(ed)?|sure|ok(ay)?|book it|do it|that'?s right|please do)\b", re.I)
+
+
+def _ask_to_confirm(intent: dict, options: list[dict], reply) -> dict:
+    """The LLM's reading of a consequential reply was not corroborated by the rules: ask before acting."""
+    if intent["decision"] == "select":
+        o = next(o for o in options if o["option_id"] == intent["option_id"])
+        pending = {"decision": "select", "flights": [l["ident"] for l in o["legs"]]}
+        note = (f"Just to check, did you mean this one?\n{describe_option(o)}\n"
+                "Reply 'yes' to choose it (I'll re-check the seat before booking), or tell me something else.")
+    else:
+        pending = {"decision": "declined"}
+        note = "Just to check: do you want to decline all of these options? Reply 'yes' to decline, or choose an option."
+    return {"approval": {"decision": "confirm", "pending": pending, "reply": reply, "proposed": intent},
+            "rebook_note": note,
+            "log": [{"agent": "passenger_approval", "event": "confirm_requested",
+                     "detail": {"reply": reply, **intent}}]}
+
+
+def _confirmed(pending: dict, options: list[dict]) -> dict:
+    """Passenger said yes to the pending reading. Options are matched by flights, since numbering can change."""
+    if pending["decision"] == "declined":
+        return {"decision": "declined", "confirmed": True}
+    match = next((o for o in options if [l["ident"] for l in o["legs"]] == pending["flights"]), None)
+    if match is None:
+        return {"decision": "unclear", "reason": "that option is no longer available"}
+    return {"decision": "select", "option_id": match["option_id"], "confirmed": True}
 
 
 def route_approval(state: RecoveryState) -> str:
@@ -243,6 +287,9 @@ def refund_cancel(state: RecoveryState) -> dict:
     msg = (f"{why} Nothing has been booked or cancelled; your original reservation is unchanged.\n"
            "You can ask the airline for a refund of the unused part of your trip, or contact me again "
            "to search for new options.")
+    declined = (state.get("approval") or {}).get("decision") == "declined"
+    if block := policy_block(state.get("policy"), overnight=False, declined=declined):
+        msg += "\n\n" + block
     return {"outcome": "refund_cancel", "passenger_message": msg,
             "log": [{"agent": "refund_cancel", "event": "ended", "detail": why}]}
 
@@ -254,5 +301,7 @@ def human_review(state: RecoveryState) -> dict:
     msg = ("I couldn't safely complete your rebooking, so I stopped before booking anything.\n"
            f"Reason: {reason}\n"
            "This case is flagged for an airline agent to review. Your original reservation is unchanged.")
+    if block := policy_block(state.get("policy"), declined=False):
+        msg += "\n\n" + block
     return {"outcome": "human_review", "passenger_message": msg,
             "log": [{"agent": "human_review", "event": "escalated", "detail": reason}]}

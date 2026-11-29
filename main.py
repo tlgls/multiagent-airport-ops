@@ -117,7 +117,8 @@ def main():
     p.add_argument("--email", help="passenger email for --message")
     p.add_argument("--connect", help="connecting flight number for --message")
     p.add_argument("--log", action="store_true", help="print the decision log")
-    p.add_argument("--llm", action="store_true", help="extract flight details with the LLM (needs GOOGLE_API_KEY)")
+    p.add_argument("--llm", action="store_true",
+                   help="use the LLM to read the report AND the replies to the options (needs GOOGLE_API_KEY)")
     p.add_argument("--check-key", action="store_true", help="test the AeroAPI key with one call")
     p.add_argument("--mermaid", action="store_true")
     args = p.parse_args()
@@ -137,11 +138,12 @@ def main():
         provider = get_provider()      # one provider for the session, so its 5-minute cache is shared
     except AeroAPIError as exc:
         raise SystemExit(f"Can't start: {exc}")
-    parser = None
+    parser = reply_interpreter = None
     if args.llm:
         from recovery.agents.extraction import make_llm_parser
-        parser = make_llm_parser()
-    graph = build_graph(provider=provider, parser=parser)
+        from recovery.agents.reply_interpreter import make_llm_reply_interpreter
+        parser, reply_interpreter = make_llm_parser(), make_llm_reply_interpreter()
+    graph = build_graph(provider=provider, parser=parser, reply_interpreter=reply_interpreter)
     if args.message:
         result, cfg = run_once(graph, args.message, args.name, args.email, args.connect)
         print_result(converse(graph, result, cfg), args.message, args.log)
